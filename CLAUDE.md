@@ -23,8 +23,4 @@ There is no test framework configured.
 - Vite + React 19, plain JavaScript (JSX, no TypeScript). Entry: `index.html` → `src/main.jsx` → `src/App.jsx`.
 - The entire app lives in one component, `src/App.jsx`: seed transaction data, form state, filter state, derived totals (income/expenses/balance), the add-transaction form, and the filtered transactions table. State is in-memory `useState` only; there is no persistence or backend.
 - Styling: global styles in `src/index.css`, component styles in `src/App.css` (plain CSS, class names referenced directly in JSX).
-
-## Known issues in the starter code
-
-- Transaction `amount` values are stored as **strings** (both in seed data and from the form input), so the `reduce` totals concatenate strings instead of summing numbers.
-- Seed data has "Freelance Work" typed as `expense` despite its `salary` category.
+- Transaction `amount` is always a **number** (the form input string is converted with `Number()` on submit); the income/expense totals rely on this when summing.
