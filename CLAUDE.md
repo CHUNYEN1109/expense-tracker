@@ -21,6 +21,9 @@ There is no test framework configured.
 ## Architecture
 
 - Vite + React 19, plain JavaScript (JSX, no TypeScript). Entry: `index.html` → `src/main.jsx` → `src/App.jsx`.
-- The entire app lives in one component, `src/App.jsx`: seed transaction data, form state, filter state, derived totals (income/expenses/balance), the add-transaction form, and the filtered transactions table. State is in-memory `useState` only; there is no persistence or backend.
+- `src/App.jsx` owns the `transactions` list (seeded in `useState`) and the shared `categories` constant, and composes three children:
+  - `Summary.jsx`: computes and displays income/expense/balance totals from `transactions`.
+  - `TransactionForm.jsx`: owns its own input state; builds a transaction and hands it to App via `onAdd`.
+  - `TransactionList.jsx`: owns the type/category filter state and renders the filtered table. State is in-memory `useState` only; there is no persistence or backend.
 - Styling: global styles in `src/index.css`, component styles in `src/App.css` (plain CSS, class names referenced directly in JSX).
 - Transaction `amount` is always a **number** (the form input string is converted with `Number()` on submit); the income/expense totals rely on this when summing.
