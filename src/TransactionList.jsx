@@ -1,15 +1,9 @@
 import { useState } from 'react'
+import { capitalize, categoryColors } from './categories.js'
 import { formatDate, formatMoney } from './format.js'
 
-const TYPE_FILTERS = [
-  { value: "all", label: "All" },
-  { value: "income", label: "Income" },
-  { value: "expense", label: "Expenses" },
-];
-
-function TransactionList({ transactions, categories, onDelete }) {
+function TransactionList({ transactions, categories, filterCategory, onFilterCategory, onDelete }) {
   const [filterType, setFilterType] = useState("all");
-  const [filterCategory, setFilterCategory] = useState("all");
 
   let filteredTransactions = transactions;
   if (filterType !== "all") {
@@ -21,76 +15,80 @@ function TransactionList({ transactions, categories, onDelete }) {
   const sorted = [...filteredTransactions].sort(
     (a, b) => b.date.localeCompare(a.date) || b.id - a.id
   );
+  const isFiltered = filterType !== "all" || filterCategory !== "all";
+
+  const clearFilters = () => {
+    setFilterType("all");
+    onFilterCategory("all");
+  };
 
   return (
     <section className="transactions" aria-labelledby="transactions-heading">
-      <div className="section-head">
+      <div className="transactions-head">
         <h2 id="transactions-heading">Transactions</h2>
         <div className="filters">
-          <div className="segmented" role="group" aria-label="Filter by type">
-            {TYPE_FILTERS.map(f => (
-              <button
-                key={f.value}
-                type="button"
-                aria-pressed={filterType === f.value}
-                onClick={() => setFilterType(f.value)}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
+          <select
+            aria-label="Filter by type"
+            value={filterType}
+            onChange={(e) => setFilterType(e.target.value)}
+          >
+            <option value="all">Income and expenses</option>
+            <option value="income">Income only</option>
+            <option value="expense">Expenses only</option>
+          </select>
           <select
             aria-label="Filter by category"
             value={filterCategory}
-            onChange={(e) => setFilterCategory(e.target.value)}
+            onChange={(e) => onFilterCategory(e.target.value)}
           >
             <option value="all">All categories</option>
             {categories.map(cat => (
-              <option key={cat} value={cat}>{cat[0].toUpperCase() + cat.slice(1)}</option>
+              <option key={cat} value={cat}>{capitalize(cat)}</option>
             ))}
           </select>
         </div>
       </div>
 
       {sorted.length === 0 ? (
-        <p className="empty">
-          {transactions.length === 0
-            ? "No transactions yet. Add one above to get started."
-            : "No transactions match these filters."}
-        </p>
+        <div className="empty">
+          {transactions.length === 0 ? (
+            <p>No transactions yet. Add your first one to start filling your envelopes.</p>
+          ) : (
+            <>
+              <p>Nothing matches these filters.</p>
+              <button type="button" className="link-btn" onClick={clearFilters}>Show all transactions</button>
+            </>
+          )}
+        </div>
       ) : (
-        <table>
-          <thead>
-            <tr>
-              <th scope="col" className="col-date">Date</th>
-              <th scope="col">Description</th>
-              <th scope="col" className="col-category">Category</th>
-              <th scope="col" className="col-amount">Amount</th>
-              <th scope="col"><span className="visually-hidden">Actions</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            {sorted.map(t => (
-              <tr key={t.id}>
-                <td className="col-date">{formatDate(t.date)}</td>
-                <td className="col-description">{t.description}</td>
-                <td className="col-category">{t.category}</td>
-                <td className={`col-amount ${t.type === "income" ? "is-income" : "is-expense"}`}>
-                  {t.type === "income" ? "+" : "−"}{formatMoney(t.amount)}
-                </td>
-                <td className="col-actions">
-                  <button
-                    className="delete-btn"
-                    onClick={() => onDelete(t.id)}
-                    aria-label={`Delete ${t.description}`}
-                  >
-                    Delete
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <ul className="rows">
+          {sorted.map(t => (
+            <li key={t.id} className="row">
+              <span className="row-dot" style={{ background: categoryColors[t.category] }} aria-hidden="true" />
+              <span className="row-main">
+                <span className="row-description">{t.description}</span>
+                <span className="row-meta">
+                  <span>{capitalize(t.category)}</span>
+                  <span>{formatDate(t.date)}</span>
+                </span>
+              </span>
+              <span className={`row-amount ${t.type === "income" ? "is-income" : "is-expense"}`}>
+                {t.type === "income" ? "+" : "−"}{formatMoney(t.amount)}
+              </span>
+              <button
+                type="button"
+                className="delete-btn"
+                onClick={() => onDelete(t.id)}
+                aria-label={`Delete ${t.description}`}
+              >
+                Delete
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {isFiltered && sorted.length > 0 && (
+        <button type="button" className="link-btn" onClick={clearFilters}>Show all transactions</button>
       )}
     </section>
   );

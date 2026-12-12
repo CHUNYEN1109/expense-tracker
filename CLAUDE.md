@@ -21,9 +21,11 @@ There is no test framework configured.
 ## Architecture
 
 - Vite + React 19, plain JavaScript (JSX, no TypeScript). Entry: `index.html` → `src/main.jsx` → `src/App.jsx`.
-- `src/App.jsx` owns the `transactions` list (seeded in `useState`) and the shared `categories` constant, and composes three children:
-  - `Summary.jsx`: computes and displays income/expense/balance totals from `transactions`.
+- `src/App.jsx` owns the `transactions` list (seeded in `useState`) and the category filter (shared by the envelopes and the list), and composes four children:
+  - `Summary.jsx`: computes income/expense totals and states them as one headline sentence.
+  - `Envelopes.jsx`: one "envelope" per spending category, filled by that category's share of total spending; clicking one sets the category filter (click again to clear).
   - `TransactionForm.jsx`: owns its own input state; builds a transaction and hands it to App via `onAdd`.
-  - `TransactionList.jsx`: owns the type/category filter state and renders the filtered table; each row's Delete button calls `onDelete(id)`, and App removes that transaction by id. State is in-memory `useState` only; there is no persistence or backend.
-- Styling: global styles in `src/index.css`, component styles in `src/App.css` (plain CSS, class names referenced directly in JSX).
+  - `TransactionList.jsx`: owns the type filter, reads the category filter from App, and renders the filtered, date-sorted rows; each row's Delete button calls `onDelete(id)`. State is in-memory `useState` only; there is no persistence or backend.
+- Shared data: `src/categories.js` (category list, per-category colors, `capitalize`) and `src/format.js` (`formatMoney`, `formatDate`).
+- Styling: design tokens and global styles in `src/index.css`, component styles in `src/App.css` (plain CSS, class names referenced directly in JSX). Font: Bricolage Grotesque, loaded in `index.html`.
 - Transaction `amount` is always a **number** (the form input string is converted with `Number()` on submit); the income/expense totals rely on this when summing.

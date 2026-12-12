@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import './App.css'
+import { categories } from './categories.js'
 import Summary from './Summary.jsx'
-import SpendingChart from './SpendingChart.jsx'
+import Envelopes from './Envelopes.jsx'
 import TransactionForm from './TransactionForm.jsx'
 import TransactionList from './TransactionList.jsx'
-
-const categories = ["food", "housing", "utilities", "transport", "entertainment", "salary", "other"];
 
 function App() {
   const [transactions, setTransactions] = useState([
@@ -18,6 +17,8 @@ function App() {
     { id: 7, description: "Gas", amount: 45, type: "expense", category: "transport", date: "2025-01-08" },
     { id: 8, description: "Netflix", amount: 15, type: "expense", category: "entertainment", date: "2025-01-10" },
   ]);
+  // Shared by the envelopes (click to filter) and the list's category select.
+  const [filterCategory, setFilterCategory] = useState("all");
 
   const handleAdd = (transaction) => {
     setTransactions([...transactions, transaction]);
@@ -30,13 +31,21 @@ function App() {
   return (
     <div className="app">
       <Summary transactions={transactions} />
-      <main className="content">
+      <Envelopes
+        transactions={transactions}
+        selected={filterCategory}
+        onSelect={setFilterCategory}
+      />
+      <div className="workspace">
         <TransactionForm categories={categories} onAdd={handleAdd} />
-        <div className="columns">
-          <TransactionList transactions={transactions} categories={categories} onDelete={handleDelete} />
-          <SpendingChart transactions={transactions} />
-        </div>
-      </main>
+        <TransactionList
+          transactions={transactions}
+          categories={categories}
+          filterCategory={filterCategory}
+          onFilterCategory={setFilterCategory}
+          onDelete={handleDelete}
+        />
+      </div>
     </div>
   );
 }

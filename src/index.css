@@ -1,18 +1,18 @@
 :root {
-  --ink: #1C2541;
-  --paper: #F3F5F8;
-  --surface: #FFFFFF;
-  --slate: #5E6782;
-  --rule: #DDE2EA;
-  --spent: #C8325A;
-  --income: #23764A;
-  --focus: #3D6BE0;
+  --desk: #DCE3E8;
+  --surface: #F8FAFB;
+  --ink: #24303A;
+  --slate: #56626E;
+  --rule: #D3DBE1;
+  --spent: #A8324E;
+  --income: #2F6F4E;
+  --focus: #2F5FD0;
 
-  font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 16px;
   line-height: 1.5;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--desk);
   -webkit-font-smoothing: antialiased;
 }
 
