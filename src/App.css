@@ -1,119 +1,267 @@
-.app {
-  max-width: 800px;
+/* ---------- Hero: the one bold moment ---------- */
+
+.hero {
+  background: var(--ink);
+  color: #fff;
+}
+
+.hero-inner {
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 28px 24px 40px;
 }
 
-h1 {
-  margin-bottom: 4px;
+.brand {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #AEB6CC;
+  margin-bottom: 48px;
 }
 
-.subtitle {
-  margin-bottom: 20px;
-  color: #666;
+.headline {
+  max-width: 20ch;
+  font-size: clamp(32px, 5.2vw, 56px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #C9D0E2;
+  text-wrap: balance;
 }
 
-.summary {
+.headline .figure {
+  color: #fff;
+  font-weight: 800;
+}
+
+.split-bar {
   display: flex;
+  height: 14px;
+  margin-top: 36px;
+  border-radius: 7px;
+  background: #7FD4A8;
+  overflow: hidden;
+}
+
+.split-spent {
+  display: block;
+  height: 100%;
+  background: #FF7E9C;
+  transition: width 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.split-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin-top: 16px;
+}
+
+.split-legend dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #AEB6CC;
+}
+
+.split-legend dd {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.swatch-spent { background: #FF7E9C; }
+.swatch-kept { background: #7FD4A8; }
+
+/* ---------- Page body ---------- */
+
+.content {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 12px;
-  margin-bottom: 24px;
+  min-height: 40px;
+  margin-bottom: 16px;
 }
 
-.summary-card {
-  flex: 1;
-  border: 1px solid #ddd;
-  padding: 14px;
-  background: #fff;
+.empty {
+  padding: 24px 0;
+  color: var(--slate);
 }
 
-.summary-card h3 {
-  font-size: 13px;
-  color: #888;
-  margin-bottom: 4px;
-}
-
-.income-amount {
-  color: green;
-  font-size: 20px;
-  font-weight: bold;
-}
-
-.expense-amount {
-  color: red;
-  font-size: 20px;
-  font-weight: bold;
-}
-
-.balance-amount {
-  font-size: 20px;
-  font-weight: bold;
-}
+/* ---------- Add form: the only raised surface ---------- */
 
 .add-transaction {
-  border: 1px solid #ddd;
-  padding: 16px;
-  margin-bottom: 24px;
-  background: #fff;
+  position: relative;
+  margin-top: -20px;
+  margin-bottom: 48px;
+  padding: 20px 24px 24px;
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(28, 37, 65, 0.06), 0 8px 24px rgba(28, 37, 65, 0.08);
 }
 
 .add-transaction h2 {
   font-size: 16px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
-form {
+.add-transaction form {
+  display: grid;
+  grid-template-columns: auto minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.field {
   display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 6px;
 }
 
-form input,
-form select {
-  padding: 8px;
-  border: 1px solid #ccc;
-  font-size: 14px;
+.field > span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--slate);
 }
 
-form input[type="text"] {
-  flex: 2;
+.field input,
+.field select,
+.filters select {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
 }
 
-form input[type="number"] {
-  flex: 1;
+.field input::placeholder {
+  color: #949BB0;
 }
 
-form select {
-  flex: 1;
+.field input:focus-visible,
+.field select:focus-visible,
+.filters select:focus-visible {
+  outline-offset: 0;
+  background: var(--surface);
 }
 
-form button {
-  padding: 8px 20px;
-  background: #333;
-  color: #fff;
+.type-toggle {
+  display: flex;
+  height: 44px;
+  padding: 3px;
   border: none;
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+
+.type-toggle label {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--slate);
   cursor: pointer;
-  font-size: 14px;
 }
 
-.transactions {
-  margin-bottom: 24px;
+.type-toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
 }
 
-.transactions h2 {
-  font-size: 16px;
-  margin-bottom: 12px;
+.type-toggle label.is-selected {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(28, 37, 65, 0.12);
+}
+
+.type-toggle label:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.add-btn {
+  height: 44px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background: #2B3760;
+}
+
+/* ---------- Transactions + chart ---------- */
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
 }
 
 .filters {
   display: flex;
   gap: 8px;
-  margin-bottom: 12px;
 }
 
 .filters select {
-  padding: 6px;
-  border: 1px solid #ccc;
-  font-size: 13px;
+  height: 36px;
+  background: var(--surface);
+  font-size: 14px;
+}
+
+.segmented {
+  display: flex;
+  padding: 3px;
+  border-radius: 8px;
+  background: #E6EAF0;
+}
+
+.segmented button {
+  padding: 0 12px;
+  height: 30px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--slate);
+  cursor: pointer;
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(28, 37, 65, 0.12);
 }
 
 table {
@@ -121,45 +269,118 @@ table {
   border-collapse: collapse;
 }
 
-thead {
-  background: #f5f5f5;
-}
-
-th, td {
-  padding: 10px;
-  text-align: left;
-  border-bottom: 1px solid #ddd;
-  font-size: 14px;
-}
-
 th {
-  font-size: 12px;
-  color: #888;
-  text-transform: uppercase;
+  padding: 0 8px 10px;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--slate);
+}
+
+td {
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+  vertical-align: middle;
+}
+
+th:first-child,
+td:first-child { padding-left: 0; }
+
+th:last-child,
+td:last-child { padding-right: 0; }
+
+.col-date {
+  color: var(--slate);
+  white-space: nowrap;
+}
+
+.col-description {
+  font-weight: 600;
+}
+
+.col-category {
+  color: var(--slate);
+  text-transform: capitalize;
+}
+
+.col-amount {
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.col-amount.is-income { color: var(--income); }
+.col-amount.is-expense { color: var(--ink); }
+
+.col-actions {
+  width: 1%;
+  text-align: right;
 }
 
 .delete-btn {
-  padding: 4px 10px;
-  background: #eee;
-  border: 1px solid #ccc;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--slate);
   cursor: pointer;
-  font-size: 12px;
-  color: #333;
 }
 
-.spending-chart {
-  border: 1px solid #ddd;
-  padding: 16px;
-  margin-bottom: 24px;
-  background: #fff;
+.delete-btn:hover {
+  background: #FBE9EE;
+  color: var(--spent);
 }
 
-.spending-chart h2 {
-  font-size: 16px;
-  margin-bottom: 12px;
+.spending-chart .recharts-surface {
+  overflow: visible;
 }
 
-.empty-chart {
-  color: #888;
-  font-size: 14px;
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 900px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .add-transaction form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .type-toggle,
+  .field-description,
+  .add-btn {
+    grid-column: 1 / -1;
+  }
+
+  .type-toggle label {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-inner {
+    padding: 20px 20px 36px;
+  }
+
+  .brand {
+    margin-bottom: 32px;
+  }
+
+  .content {
+    padding: 0 16px 48px;
+  }
+
+  .add-transaction {
+    padding: 16px;
+  }
+
+  .col-category,
+  .col-date {
+    display: none;
+  }
 }

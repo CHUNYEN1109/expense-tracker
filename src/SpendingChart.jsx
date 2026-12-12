@@ -1,6 +1,12 @@
 import { Bar, BarChart, CartesianGrid, Tooltip, XAxis, YAxis } from 'recharts';
+import { formatMoney } from './format.js';
 
-const formatMoney = (value) => `$${value.toLocaleString()}`;
+const INK = "#1C2541";
+const SLATE = "#5E6782";
+const RULE = "#DDE2EA";
+const SPENT = "#C8325A";
+
+const capitalize = (s) => s[0].toUpperCase() + s.slice(1);
 
 function SpendingChart({ transactions }) {
   const totalsByCategory = {};
@@ -10,36 +16,56 @@ function SpendingChart({ transactions }) {
   }
 
   const data = Object.entries(totalsByCategory)
-    .map(([category, total]) => ({ category, total }))
+    .map(([category, total]) => ({ category: capitalize(category), total }))
     .sort((a, b) => b.total - a.total);
 
   return (
-    <div className="spending-chart">
-      <h2>Spending by Category</h2>
+    <section className="spending-chart" aria-labelledby="chart-heading">
+      <div className="section-head">
+        <h2 id="chart-heading">Where it went</h2>
+      </div>
       {data.length === 0 ? (
-        <p className="empty-chart">No expenses yet.</p>
+        <p className="empty">No expenses yet. Spending by category will show up here.</p>
       ) : (
         <BarChart
           data={data}
           layout="vertical"
           responsive
-          style={{ width: '100%', height: data.length * 40 + 40 }}
-          margin={{ top: 0, right: 56, bottom: 0, left: 0 }}
+          style={{ width: '100%', height: data.length * 44 + 36 }}
+          margin={{ top: 4, right: 72, bottom: 0, left: 0 }}
         >
-          <CartesianGrid horizontal={false} stroke="#eee" />
-          <XAxis type="number" tickFormatter={formatMoney} stroke="#888" fontSize={12} />
-          <YAxis type="category" dataKey="category" width="auto" stroke="#888" fontSize={13} />
-          <Tooltip formatter={(value) => [formatMoney(value), "Spent"]} cursor={{ fill: '#f5f5f5' }} />
+          <CartesianGrid horizontal={false} stroke={RULE} />
+          <XAxis
+            type="number"
+            tickFormatter={formatMoney}
+            stroke={RULE}
+            tick={{ fill: SLATE, fontSize: 12 }}
+            tickLine={false}
+          />
+          <YAxis
+            type="category"
+            dataKey="category"
+            width="auto"
+            axisLine={false}
+            tickLine={false}
+            tick={{ fill: INK, fontSize: 14 }}
+          />
+          <Tooltip
+            formatter={(value) => [formatMoney(value), "Spent"]}
+            cursor={{ fill: '#EBEFF4' }}
+            contentStyle={{ border: `1px solid ${RULE}`, borderRadius: 8, color: INK }}
+          />
           <Bar
             dataKey="total"
-            fill="#e05555"
-            radius={[0, 4, 4, 0]}
-            barSize={22}
-            label={{ position: 'right', formatter: formatMoney, fontSize: 12, fill: '#555' }}
+            fill={SPENT}
+            radius={[0, 3, 3, 0]}
+            barSize={20}
+            isAnimationActive={false}
+            label={{ position: 'right', formatter: formatMoney, fontSize: 13, fill: INK }}
           />
         </BarChart>
       )}
-    </div>
+    </section>
   );
 }
 
