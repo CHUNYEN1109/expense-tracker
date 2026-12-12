@@ -37,7 +37,7 @@ function App() {
         onSelect={setFilterCategory}
       />
       <div className="workspace">
-        <TransactionForm categories={categories} onAdd={handleAdd} />
+        <TransactionForm onAdd={handleAdd} />
         <TransactionList
           transactions={transactions}
           categories={categories}

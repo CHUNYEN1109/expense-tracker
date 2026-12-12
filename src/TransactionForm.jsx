@@ -1,7 +1,18 @@
 import { useState } from 'react'
-import { capitalize } from './categories.js'
+import { capitalize, spendingCategories, incomeCategories } from './categories.js'
 
-function TransactionForm({ categories, onAdd }) {
+const categoriesFor = (type) => (type === "income" ? incomeCategories : spendingCategories);
+
+// Today as "YYYY-MM-DD" in the user's own time zone. toISOString() would
+// give the UTC date, which is already tomorrow on a US evening.
+const localToday = () => {
+  const d = new Date();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${d.getFullYear()}-${month}-${day}`;
+};
+
+function TransactionForm({ onAdd }) {
   const [description, setDescription] = useState("");
   const [amount, setAmount] = useState("");
   const [type, setType] = useState("expense");
@@ -9,15 +20,17 @@ function TransactionForm({ categories, onAdd }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!description || !amount) return;
+    const trimmed = description.trim();
+    const value = Number(amount);
+    if (!trimmed || !(value > 0)) return;
 
     onAdd({
       id: Date.now(),
-      description,
-      amount: Number(amount),
+      description: trimmed,
+      amount: value,
       type,
       category,
-      date: new Date().toISOString().split('T')[0],
+      date: localToday(),
     });
 
     setDescription("");
@@ -28,9 +41,11 @@ function TransactionForm({ categories, onAdd }) {
 
   const handleType = (next) => {
     setType(next);
-    // Income almost always lands in salary; expenses default back to food.
-    if (next === "income" && category !== "salary" && category !== "other") setCategory("salary");
-    if (next === "expense" && category === "salary") setCategory("food");
+    // Keep the category valid for the new type: income defaults to salary,
+    // expenses to food; "other" is valid for both, so it stays.
+    if (!categoriesFor(next).includes(category)) {
+      setCategory(next === "income" ? "salary" : "food");
+    }
   };
 
   return (
@@ -82,7 +97,7 @@ function TransactionForm({ categories, onAdd }) {
           <label className="field">
             <span>Category</span>
             <select value={category} onChange={(e) => setCategory(e.target.value)}>
-              {categories.map(cat => (
+              {categoriesFor(type).map(cat => (
                 <option key={cat} value={cat}>{capitalize(cat)}</option>
               ))}
             </select>

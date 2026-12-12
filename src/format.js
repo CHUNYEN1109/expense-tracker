@@ -1,11 +1,20 @@
-const currency = new Intl.NumberFormat("en-US", {
+const wholeDollars = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
-  maximumFractionDigits: 2,
-  minimumFractionDigits: 0,
+  maximumFractionDigits: 0,
 });
 
-export const formatMoney = (value) => currency.format(value);
+const withCents = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
+// Whole amounts read as "$5,000"; anything with cents always shows both
+// digits ("$12.50", never "$12.5").
+export const formatMoney = (value) =>
+  Number.isInteger(value) ? wholeDollars.format(value) : withCents.format(value);
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 

@@ -3,6 +3,9 @@ export const categories = ["food", "housing", "utilities", "transport", "enterta
 // Categories that money is spent from; each gets an envelope.
 export const spendingCategories = categories.filter(c => c !== "salary");
 
+// Categories an income can be filed under.
+export const incomeCategories = ["salary", "other"];
+
 // One envelope color per category. Text never sits on these colors,
 // so they only need to read as distinct from each other and the desk.
 export const categoryColors = {
